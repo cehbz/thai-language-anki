@@ -461,3 +461,4 @@ Run accounting, found during the dictionary oracle arc (2026-09-21):
 - The one open Dependabot alert is nltk <= 3.10.3 (model-artifact APIs bypass
   pathsec and touch files outside the allowed root). No patched version exists
   upstream, so it stays open rather than being dismissed.
+- thai-syllabus-review@'s user unit binds the host's WireGuard address the same way race-viz does, so at a boot where it starts before wg0 has the address it fails with `Cannot assign requested address` until systemd restarts it (not yet seen). A user unit can't be ordered after the system unit that brings wg0 up (the KB's research log, systemd user units against system units); binding with IP_FREEBIND (no privilege needed) removes the race.
