@@ -1,6 +1,6 @@
 # Spec 5: The feedback screen
 
-Revision 24, proposed 2026-10-20 against principles r8 and architecture r6.
+Revision 25, proposed 2026-12-16 against principles r9 and architecture r8.
 Revision process: docs/principles.md.
 
 Revision log:
@@ -98,6 +98,7 @@ Revision log:
 - r22 2026-10-07: a check request (subject, artifact, note) put by a run or a session is asked first: the artifact, the cards that use it and the note, rated unacceptable/acceptable/good with an optional note; an answer closes it, as does the artifact leaving every card. User ruling 2026-10-07. Evidence: KB thai-language-anki/revision-evidence (spec 5 r22).
 - r23 2026-10-20: the stats screen lists each blocked pair (a pairs.yaml pair either pair rule blocks): its members (Thai and gloss), each blocking finding with its evidence, and its cure (replaced by a pair, awaiting evidence from named families, or needs a ruling), derived, never stored. User ruling 2026-10-20. Evidence: KB thai-language-anki/revision-evidence (spec 5 r23).
 - r24 2026-10-20: a pronunciation ruling question (spec 3 r70), asked after the check requests: the form, its gloss, the pairs it blocks, each distinct reading on record with the oracles that gave it in Paiboon romanization, the word's current-best recording, an instruction to ask a Thai speaker, a choice of reading or "can't tell", and a note of who or what was consulted. User ruling 2026-10-20. Evidence: KB thai-language-anki/revision-evidence (spec 5 r24).
+- r25 2026-12-16: §4 brought level with r21: the site has no login, and the address it is bound to is configured. User decision 2026-12-16.
 
 Scope: the learner-backend transport — the local web surface where the
 learner answers the system's questions and reviews the deck. Policy lives
@@ -292,7 +293,8 @@ The list is derived from the record on every request, never stored.
 
 - No editing of curated data (words, targets) — hand-edit the YAML.
 - No judge invocation from the screen (the run pays; the screen reads).
-- No auth; localhost only.
+- No auth: whoever can reach the address it is bound to (§2, localhost by
+  default) can use it.
 - No mobile packaging; the phone surface is Anki itself (ReviewNote,
   flags), imported per spec 4.
 - No unstriking a reading (r10): a strike is one-way from the screen —

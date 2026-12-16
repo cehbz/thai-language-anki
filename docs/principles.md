@@ -1,7 +1,8 @@
 # Principles
 
-Revision 8, proposed 2026-10-04 (r7 approved 2026-10-02). The architecture
-(docs/architecture.md) and the specs (docs/specs/) are the companions.
+Revision 9, proposed 2026-12-16 (r8 proposed 2026-10-04). The domain model
+(DESIGN.md), the architecture (docs/architecture.md) and the specs
+(docs/specs/) are the companions.
 
 Three meta-rules from the charter; every principle traces to one; every
 rule operationalizes a principle, and the traceability check runs both
@@ -21,6 +22,8 @@ arrives. **[evidence: ...]** cites what established the principle.
 
 This process governs every document under docs/: the principles, the
 architecture and each spec, each with its own revision number and log.
+DESIGN.md carries no number or log: a change to its Model is approved as
+explicitly, and git holds its history.
 
 - A revision is proposed when evidence exists (study notes, StudyRecords,
   a measurement, a user decision), never on speculation. The proposal
@@ -77,6 +80,9 @@ Revision log:
   E6: study evidence also decides when a word's reading and script are
   dealt. User ruling 2026-10-04. Evidence: KB
   thai-language-anki/revision-evidence (principles r8).
+- r9 2026-12-16: the domain model's home is DESIGN.md (architecture r8), and
+  how a change to it is approved. No principle changed. User decision
+  2026-12-16.
 
 ## Lens 1 — "Is this a well-formed Anki deck?"
 

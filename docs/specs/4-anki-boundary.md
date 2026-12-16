@@ -1,6 +1,6 @@
 # Spec 4: The Anki boundary
 
-Revision 20, proposed 2026-10-20 against principles r8 and architecture
+Revision 22, proposed 2026-10-22 against principles r8 and architecture
 r7. Revision process: docs/principles.md.
 
 Revision log:

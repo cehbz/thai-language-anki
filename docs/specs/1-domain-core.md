@@ -1,6 +1,6 @@
 # Spec 1: Domain core
 
-Revision 35, proposed 2026-10-20 against principles r8 and architecture
+Revision 38, proposed 2026-10-22 against principles r8 and architecture
 r7. Revision process: docs/principles.md.
 
 Revision log:

@@ -1,10 +1,8 @@
 # TODO
 
 All items run against src/thai_syllabus (the redesigned pipeline; its
-standard is docs/principles.md, docs/architecture.md and docs/specs/).
-The old packages (thai_deck_eval, thai_deck_gen) stay; their spec-level
-tests in tests/spec/test_deck_doctrine.py and test_generator_contract.py
-still run against them.
+standard is DESIGN.md, docs/principles.md, docs/architecture.md and
+docs/specs/).
 
 ## Priority (user, 2026-09-17): by value to learning
 
@@ -149,6 +147,9 @@ tick (allowance 8.15 points, 40 calls) adopted 12 sentences. Reports:
   54 for คน (person).
 - The run still awaits a vetoed, unjudged candidate's verdict once
   before re-sourcing (spec 3 r55 follow-up).
+- Make `test_an_mp3s_duration_is_its_decoded_length_not_its_padding` pass
+  with LAME 4.0, which encodes its clip 22 ms longer, past the 20 ms the
+  test allows.
 - The test suite has no network guard (a conftest refusing non-local
   `getaddrinfo`); test_run_e2e was found calling api.pexels.com.
 
@@ -224,6 +225,9 @@ has no `card/unique-front` finding.
 
 ## Sentences: after the parsimonious-sentences arc
 
+- Decide whether to keep the two-clause cap on a draft
+  (`sentence_max_clauses`, spec 3 r23). Its reason, the flat 5 s recording
+  cap, is gone, and the 8-word cap (r53) bounds length by itself.
 - `Word.components` (curated): a compound's registered parts, so a
   sentence using โรงพยาบาล ("hospital") also mentions โรง ("building")
   where the curator says so; fills clause 1 then reads "in the clauses
@@ -235,27 +239,6 @@ has no `card/unique-front` finding.
 
 ## Sound stage: contrast inventory and pair stimuli (2026-09-18)
 
-DONE 2026-09-18: the inventory revision is applied to both `data/contrasts.yaml`
-and the live deck's `curated/confusions.yaml`. 23 confusions -> 27, total weight
-70 -> 86, 61 pairs implied. Tone weights now come from Burnham et al. 1992 Table
-6(b) (English listeners, all ten pairs, measured) rather than from an estimate;
-the aspiration weights are flipped per Nagle et al. 2023; `consonant:r-l` is
-dropped; three final-place contrasts added; `vowel_length` split three ways.
-Evidence and cautions: docs/references/README.md, research-log 2026-09-18.
-
-Still open:
-
-- **`vowel_length:{low,mid,high}` are indistinguishable to the pair checker.**
-  All three carry `sounds: [short, long]`, and `exact_confusion_violation`
-  matches on dimension and sound values, not on id. Worse than "3x the pairs
-  without guaranteed height coverage": `thai_deck_gen/producers/pairs.py:37`
-  branches on the confusion's `kind` alone, ignoring the rest of the id, and
-  `find_pair` is deterministic over `sorted(lexicon)` -- so the three axes
-  produce three notes containing the identical word pair, not three different
-  pairs. Making the split useful needs a `SoundConfusion` field so the pair
-  search can restrict each axis to its own vowel group, i.e. a spec 1
-  revision. Harmless today (`pairs.yaml` is `[]`); fix before pair search if
-  height coverage matters.
 - **The aspiration reweight rests on labials only.** Nagle et al. 2023 tested
   /b p pʰ/; the extension to alveolars and velars is theoretically motivated and
   untested. If it is wrong, `consonant:d-t` at w5 is over-weighted.
@@ -452,9 +435,20 @@ Run accounting, found during the dictionary oracle arc (2026-09-21):
   set-cover sentence generation; grapheme spoken-name recordings.
 - Gallery note text: the row keeps answer["note"], but only its card-flag
   label is read (directed(), card_flags); surface the text on the screen.
-- The legacy thai_deck_gen GoogleTts (src/thai_deck_gen/media/tts.py) still
-  sends its API key as a `?key=` query parameter and interpolates wire
-  errors unredacted; the thai_syllabus backend was fixed 2026-09-10.
+
+## Left over from the removed packages
+
+- No code reads `rulebook.yaml` (a deck has its own) or, in `data/`,
+  `emphasis.yaml`, `function_words.yaml`, `g2p_exceptions.yaml`,
+  `grammar_points.yaml`, `image_query_hints.yaml`, `pair_seeds.yaml` and
+  `spelling_targets.yaml`. `contrasts.yaml` is read by none either, but is
+  the hand-kept source of a deck's `confusions.yaml`.
+- `scripts/import_apkg.py` imports `thai_deck_eval` and can't start;
+  `scripts/proof_gallery.py` reads the old deck format.
+- `transport.py` tells the reader to install `thai-deck-eval[llm]`, and
+  `pyproject.toml` declares a `live` test marker no test carries.
+- `scripts/fetch_frequency.py` writes 5,000 words by default, and its
+  docstring says so, while the committed list holds 50,000.
 
 ## Dependabot cleanup (2026-09-22)
 
