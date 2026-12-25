@@ -101,10 +101,6 @@ tick (allowance 8.15 points, 40 calls) adopted 12 sentences. Reports:
   verdicts' worth, so a tick's quota is dominated by its one drafting
   ask. Either amortise it in `points_per_call` (done, roughly) or give
   the drafter its own cap.
-- [1 sm, rated 2026-12-23] **40 judge rows of the 2026-10-04 12:09 tick carry a notional cost**
-  (~$0.10 in all): the cli judge's tokens were priced by
-  `judge.price_per_mtok`, meant for the batch judge. The fix is in the
-  next commit; the rows stay as written.
 - [1 sm, rated 2026-12-23] Under cli, `quotas.judge.max_cost` and `quotas.llm-*.max_cost` never
   bind (cost is 0); the loader could refuse `max_cost` on a cli
   backend. The review screen's "spend per newly covered need" reads 0
@@ -248,7 +244,10 @@ has no `card/unique-front` finding.
 
 ## Deferred
 
-- [5 lg, rated 2026-12-23] **Hire native recordings for what Forvo lacks.** Pair members (up to 122
+- [5 lg, rated 2026-12-23, blocked: until deck churn settles] **Hire native recordings for what Forvo lacks.**
+  `work/commission_batch_001.yaml` lists 325 items for it. It is the native
+  path behind the relaxed `recording/synthetic` and `rendition/synthetic`
+  warnings (native-audio principle kept as the target). Pair members (up to 122
   words, one speaker per pair, both members in one session so the pair is
   same-speaker by construction), the 42 recited names (Forvo will not have
   the phrases) and the ~290 corroborated words with no Forvo item. One
@@ -280,23 +279,15 @@ has no `card/unique-front` finding.
   the comment pass reads `card-flag` rows only, so they are never read.
 - [3 sm, rated 2026-12-23] `compile` never consumes `record.gloss_on_requested`: a `gloss_on`
   action writes its row, FrontGloss still compiles empty (F3).
-- [1 sm, rated 2026-12-23] The sentence Listening template now labels the target word; the Anki
-  notetype updates on the next import (cutover pending).
 - [2 med, rated 2026-12-23] Illustrator: batch submission of generations (Gemini Batch API, half
   price; the run's one-generation-per-query shape fits a batch as the
   judge does); Flickr as a keywords-form source (`record.QUERY_FORMS`,
   spec 3 r36). The pre-r36 phrases: run `work/phrase-redraft.py` on the
   deck (dry run counted 1188 needs; about eight drafter asks).
-- [1 med, rated 2026-12-23] Chart cells (spec 3 r41): an automatic redraw when the keyword's
-  picture changes (today the cell is redrawn only when the need reopens);
-  a chart-cell clause in the picture rubric (a failed cell has no recovery
-  but a learner-supplied picture); `chart_cell` computed three times per
+- [1 med, rated 2026-12-23] Chart cells (spec 3 r41): `chart_cell` computed three times per
   glyph attempt; `Derivations.sources_for_need` bound to the
   construction-time Syllabus; `_DbMediaIndex.words` stale after adoption
   until the next process.
-- [1 sm, rated 2026-12-23] `exhausted().capped` is query-scoped while its attempt count is per
-  need (spec 3 r35): a source at the transient cap under an old query
-  counts no attempt; an under-count of at most one per such source.
 
 ## Content decisions (user)
 
@@ -355,7 +346,8 @@ Run and screen, found while seating the alphabet (2026-09-19):
   ฌ's cell once claiming the glyph was ถม, and 21 of 48 cells drawn from
   corpus photos; the cell should be judged as a composition (symbol
   legible, keyword picture is the keyword's), not as "a picture of the
-  recited name".
+  recited name". A failed cell has no recovery but a learner-supplied
+  picture.
 - [2 med, rated 2026-12-23] **Doctrine divergences** (tests/spec/test_deck_doctrine.py, DIVERGENCE):
   F7 (TTS on a productive sentence ships, warn), E3 (a female-marked word
   in a male voice ships; marking enforced at sourcing only), F12 (no
@@ -395,15 +387,6 @@ Run accounting, found during the dictionary oracle arc (2026-09-21):
   `run.parse_day_starts` (move it out so `run.py` can import
   `save_words` at the top). `pair_count` above weight 5 yields one pair.
 
-## Content work (machine)
-
-- [3 epic, rated 2026-12-23] Sentence corpus: the run's sentence attempt fills open Targets; a
-  word carries at most three production cards (spec 1 r26).
-- [1 med, rated 2026-12-23] Batch judge granularity: the run submits one Message Batch per need;
-  before the whole-syllabus batch pass, gather every judge question of a
-  run into one batch and resolve on the next run (the pending derivation
-  already supports this).
-
 ## Nice to have
 
 - [1 med, rated 2026-12-23] Category framework: the FF 27 categories are English-centric; one
@@ -421,11 +404,6 @@ Run accounting, found during the dictionary oracle arc (2026-09-21):
   Forvo, เจ้า (jâo) particle gender-marking contradicted across sources
   (needs a local speaker). Sizing open: market phrase set vs systematic.
   Research: docs/superpowers/review/2026-09-02-register-research.md.
-- [3 lg, rated 2026-12-23, blocked: until deck churn settles] Commission batch (325 native recordings): deferred until deck churn
-  settles; work/commission_batch_001.yaml carries the item list. It is
-  the native path behind the relaxed `recording/synthetic` and
-  `rendition/synthetic` warnings (native-audio principle kept as the
-  target).
 - [2 lg, rated 2026-12-23] Listener backend (audio verification of recordings): calibration
   harness over corroborated words with native recordings; admit at
   measured rank or not at all.
@@ -433,8 +411,6 @@ Run accounting, found during the dictionary oracle arc (2026-09-21):
   gloss is its L1 rendering).
 - [1 lg, rated 2026-12-23] Exercise-latency measure; scene-picture prioritization budget; batch
   set-cover sentence generation; grapheme spoken-name recordings.
-- [1 sm, rated 2026-12-23] Gallery note text: the row keeps answer["note"], but only its card-flag
-  label is read (directed(), card_flags); surface the text on the screen.
 
 ## Left over from the removed packages
 
