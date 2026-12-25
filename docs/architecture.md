@@ -26,8 +26,8 @@ Revision log:
   TODO.md. No other statement changed.
 - r4 2026-10-01: the fill rule and the sentence cards restated after spec 1 r25/r26 and spec 4 r9, and the recording's voice constraint after principles r7; a sentence's cards as siblings of one note and its guid after spec 4 r11. No new decision.
 - r5 2026-10-04: a sentence's cards gain an AudioCloze card per filled productive Target (spec 4 r13); order() puts the pairs first and compile stages the rest, so dues come from order() and the staging, which reads the study record (spec 1 r32, spec 4 r13); a reorder reaches Anki only through a cutover (principles r8 F8). No new decision.
-- r6 2026-10-07: the deck holds its own Anki collection, synced with AnkiWeb by the deck's own process; the Mac and the phone are study clients (§5, §6, §7; spec 4 r16). User ruling 2026-10-07. Evidence: KB thai-language-anki/revision-evidence (architecture r6).
-- r7 2026-10-20: a Word's pronunciation is derived and never stored, the settlement of every oracle's reading of its form on the record (spec 3 r68), not a curated fact; pronunciation adjudication is removed from the word-fact roles. User ruling 2026-10-20. Evidence: KB thai-language-anki/revision-evidence (architecture r7).
+- r6 2026-10-07: the deck holds its own Anki collection, synced with AnkiWeb by the deck's own process; the Mac and the phone are study clients (§5, §6, §7; spec 4 r16). User ruling 2026-10-07. Evidence: docs/evidence.md (architecture r6).
+- r7 2026-10-20: a Word's pronunciation is derived and never stored, the settlement of every oracle's reading of its form on the record (spec 3 r68), not a curated fact; pronunciation adjudication is removed from the word-fact roles. User ruling 2026-10-20. Evidence: docs/evidence.md (architecture r7).
 - r8 2026-12-16: the domain model and the aggregate (§2, §3) move to DESIGN.md, the one place every project keeps its model; the other sections keep their numbers. §4 brought level with spec 3 r70: the learner's ruling on a disputed reading is decisive. User decision 2026-12-16.
 
 ## 1. Shape of the system

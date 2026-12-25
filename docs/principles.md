@@ -1,6 +1,6 @@
 # Principles
 
-Revision 9, proposed 2026-12-16 (r8 proposed 2026-10-04). The domain model
+Revision 10, proposed 2026-12-25 (r9 proposed 2026-12-16). The domain model
 (DESIGN.md), the architecture (docs/architecture.md) and the specs
 (docs/specs/) are the companions.
 
@@ -32,7 +32,7 @@ explicitly, and git holds its history.
 - Each revision is approved explicitly. No revision is implied by a
   spec, a plan, a commit, or an approval of anything else.
 - The revision number increments; the log records one line per revision:
-  what changed. Evidence and measurements live in the knowledge base;
+  what changed. Evidence and measurements live in docs/evidence.md;
   the log names them. The specs cite the revision they were written
   against and are re-checked against a new one.
 - Provisional marks are the first candidates for revision; a locked
@@ -50,21 +50,20 @@ Revision log:
   F5 and E5; the card taxonomy table moved to spec 4 §1; the open-items
   section moved to TODO.md. No other principle's meaning changed.
 - r4 2026-09-11: F13, nothing is grandfathered. User ruling 2026-09-11.
-  Evidence: KB thai-language-anki/revision-evidence (principles r4).
+  Evidence: docs/evidence.md (principles r4).
 - r5 2026-09-17: F6 gains one sentence -- the recited names are learned
   as speech, receptively and productively. No other principle's meaning
-  changed. User approval 2026-09-17. Evidence: KB
-  thai-language-anki/revision-evidence (principles r5).
+  changed. User approval 2026-09-17. Evidence: docs/evidence.md (principles
+  r5).
 - r6 2026-09-18: E4 narrowed to pair membership -- corroboration is
   required where a pronunciation is computed on (minimal-pair
   membership), not merely where it is shown as reference beside audio.
-  User ruling 2026-09-18. Evidence: KB
-  thai-language-anki/revision-evidence (principles r6).
+  User ruling 2026-09-18. Evidence: docs/evidence.md (principles r6).
 - r7 2026-10-01: E7 -- a sentence's recording follows its speaker marking
   and is otherwise any voice, productive backs included; a word's
   productive audio keeps a male voice. F7's sentence clause names the
-  text's register, not the voice. User ruling 2026-10-01. Evidence: KB
-  thai-language-anki/revision-evidence (principles r7).
+  text's register, not the voice. User ruling 2026-10-01. Evidence:
+  docs/evidence.md (principles r7).
 - r8 2026-10-04: hearing before reading. F1: the pairs are the first
   cards, and a word's reading waits until every segmental confusion its
   pronunciation touches is stable in the study evidence; F6: a recited
@@ -78,11 +77,13 @@ Revision log:
   that needs it; F8: the derived order reorders freely, but an imported
   card keeps its due, so a reorder reaches Anki only through a cutover;
   E6: study evidence also decides when a word's reading and script are
-  dealt. User ruling 2026-10-04. Evidence: KB
-  thai-language-anki/revision-evidence (principles r8).
+  dealt. User ruling 2026-10-04. Evidence: docs/evidence.md (principles
+  r8).
 - r9 2026-12-16: the domain model's home is DESIGN.md (architecture r8), and
   how a change to it is approved. No principle changed. User decision
   2026-12-16.
+- r10 2026-12-25: evidence and measurements live in docs/evidence.md. No
+  principle changed. User decision 2026-12-25.
 
 ## Lens 1 — "Is this a well-formed Anki deck?"
 
@@ -127,7 +128,7 @@ Revision log:
   spread (category coverage as a measure). A category measures spread
   and weights emphasis; it never groups study, since same-category
   batches impair retention (Tinkham 1993, 1997; Waring 1997; Erten &
-  Tekin 2008; Wyner's own guidance; research log 2026-09-04).
+  Tekin 2008; Wyner's own guidance; docs/evidence.md, principles F2).
 - **F3.** **A picture carries meaning; a gloss fixes it.** The picture is the
   prompt on production; a short L1 gloss may appear on any back, and on
   a front only where no picture can fix the sense. Which words carry

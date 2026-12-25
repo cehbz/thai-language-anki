@@ -394,7 +394,7 @@ Run accounting, found during the dictionary oracle arc (2026-09-21):
   domains (perception, emotion, cognition, social relationships,
   culture) to avoid imposing one language's logic on another. Categories
   are a coverage measure, so a second grouping would be a second measure
-  (research log 2026-09-04).
+  (docs/evidence.md, principles F2).
 
 ## Parked
 
